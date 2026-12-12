@@ -1,0 +1,3 @@
+# Vercel yalnızca API fonksiyonunu alır; eklenti dosyaları ve .env sunucuya gitmez.
+/*
+!api

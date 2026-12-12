@@ -1,0 +1,321 @@
+/* Popup stilleri. Renkler ikondaki krem + lacivertten geliyor, koyu temaya kendiliğinden uyar. */
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --zemin: light-dark(#fdf6e3, #1b1f27);
+  --kart: light-dark(#fffdf7, #242a35);
+  --cizgi: light-dark(#e8dfc6, #363e4c);
+  --metin: light-dark(#1f2a3a, #ecebe6);
+  --soluk: light-dark(#5d6675, #a7adb8);
+  --marka: light-dark(#2b4c7e, #8fb3ec);
+  --marka-zemin: light-dark(#e6edf8, #2c3a52);
+  --iz: light-dark(#d6cdb2, #4a5466);
+
+  accent-color: var(--marka);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  inline-size: 320px;
+  margin: 0;
+  padding: 14px;
+  background: var(--zemin);
+  color: var(--metin);
+  font: 14px/1.45 "Lexend", system-ui, sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* ---------- Başlık ---------- */
+
+.ust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 12px;
+}
+
+.ust img {
+  border-radius: 9px;
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.alt-baslik,
+.aciklama {
+  color: var(--soluk);
+  font-size: 12.5px;
+}
+
+main {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- Kartlar ---------- */
+
+.kart {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  background: var(--kart);
+}
+
+fieldset.kart {
+  min-inline-size: 0;
+}
+
+legend,
+.boyut-baslik label,
+h2 {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+legend {
+  float: left;
+  inline-size: 100%;
+  margin-block-end: 8px;
+}
+
+/* ---------- Okuma modu anahtarı ---------- */
+/* Chrome henüz <input switch> desteklemiyor; role="switch" verilmiş checkbox'ı biz çiziyoruz. */
+
+.anahtar-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.anahtar-satir > span {
+  display: grid;
+}
+
+.anahtar-satir strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+input[role="switch"] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: 46px;
+  block-size: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--iz);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: translate 0.2s;
+}
+
+input[role="switch"]:checked {
+  background: var(--marka);
+}
+
+input[role="switch"]:checked::before {
+  translate: 20px 0;
+}
+
+.anahtar-kart:has(:checked) {
+  border-color: var(--marka);
+  background: var(--marka-zemin);
+}
+
+/* ---------- Yazı tipi seçenekleri ---------- */
+
+.font-izgara {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.font-secenek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.font-secenek:hover {
+  border-color: var(--soluk);
+}
+
+.font-secenek input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.font-secenek .ornek {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.font-secenek .ad {
+  max-inline-size: 100%;
+  overflow: hidden;
+  color: var(--soluk);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.font-secenek:has(:checked) {
+  border-color: var(--marka);
+  background: var(--marka-zemin);
+}
+
+.font-secenek:has(:checked) .ad {
+  color: var(--marka);
+  font-weight: 600;
+}
+
+/* ---------- Boyut kaydırıcısı ---------- */
+
+.boyut-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+output {
+  color: var(--marka);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  --iz-kalinlik: 6px;
+  --tutamak: 18px;
+  /* popup.js --control-value / --attr-* değerlerini güncel tutar */
+  --dolu: calc((var(--control-value, 20) - var(--attr-min, 14)) / (var(--attr-max, 40) - var(--attr-min, 14)) * 100%);
+
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 28px;
+  margin: 4px 0 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--iz-kalinlik);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--marka) var(--dolu), var(--iz) var(--dolu));
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: var(--tutamak);
+  block-size: var(--tutamak);
+  margin-block-start: calc((var(--iz-kalinlik) - var(--tutamak)) / 2);
+  border: 3px solid var(--kart);
+  border-radius: 50%;
+  background: var(--marka);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.olcek {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--soluk);
+  line-height: 1;
+}
+
+.olcek span:first-child {
+  font-size: 11px;
+}
+
+.olcek span:last-child {
+  font-size: 19px;
+}
+
+/* ---------- Sağ tık ipucu ---------- */
+
+.ipucu ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.ipucu li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rozet {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 26px;
+  block-size: 22px;
+  border-radius: 6px;
+  background: var(--marka-zemin);
+  color: var(--marka);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- Odak ---------- */
+
+input:focus-visible {
+  outline: 2px solid var(--marka);
+  outline-offset: 3px;
+}
+
+.font-secenek:has(input:focus-visible) {
+  outline: 2px solid var(--marka);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

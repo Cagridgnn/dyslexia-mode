@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Disleksi Modu</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="ust">
+    <img src="icons/icon48.png" alt="" width="36" height="36">
+    <div>
+      <h1>Disleksi Modu</h1>
+      <p class="alt-baslik">Daha rahat okuma</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="kart anahtar-kart">
+      <label class="anahtar-satir" for="togglePage">
+        <span>
+          <strong>Okuma modu</strong>
+          <span class="aciklama" id="durum">Bu sayfada kapalı</span>
+        </span>
+        <input type="checkbox" id="togglePage" role="switch" aria-describedby="durum">
+      </label>
+    </section>
+
+    <fieldset class="kart">
+      <legend>Yazı tipi</legend>
+      <div class="font-izgara">
+        <label class="font-secenek">
+          <input type="radio" name="font" value="OpenDyslexic">
+          <span class="ornek" style="font-family: 'OpenDyslexic'">Aa</span>
+          <span class="ad">OpenDyslexic</span>
+        </label>
+        <label class="font-secenek">
+          <input type="radio" name="font" value="Lexend">
+          <span class="ornek" style="font-family: 'Lexend'">Aa</span>
+          <span class="ad">Lexend</span>
+        </label>
+        <label class="font-secenek">
+          <input type="radio" name="font" value="Verdana">
+          <span class="ornek" style="font-family: Verdana">Aa</span>
+          <span class="ad">Verdana</span>
+        </label>
+        <label class="font-secenek">
+          <input type="radio" name="font" value="Arial">
+          <span class="ornek" style="font-family: Arial">Aa</span>
+          <span class="ad">Arial</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <section class="kart">
+      <div class="boyut-baslik">
+        <label for="fontSize">Yazı boyutu</label>
+        <output id="fontSizeText" for="fontSize">20 px</output>
+      </div>
+      <input type="range" id="fontSize" min="14" max="40" step="1" value="20" aria-valuetext="20 piksel">
+      <div class="olcek" aria-hidden="true"><span>A</span><span>A</span></div>
+    </section>
+
+    <section class="kart ipucu">
+      <h2>Sağ tık menüsünde</h2>
+      <ul>
+        <li><span class="rozet">AI</span> Seçili metni yapay zekâ ile sadeleştir</li>
+      </ul>
+      <p class="aciklama">Bir metni seç, sağ tıkla, <b>Disleksi Modu</b> menüsünü aç.</p>
+    </section>
+
+  </main>
+
+  <script src="popup.js"></script>
+
+</body>
+
+</html>
