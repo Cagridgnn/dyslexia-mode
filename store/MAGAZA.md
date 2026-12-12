@@ -62,4 +62,4 @@ https://github.com/Cagridgnn/dyslexia-mode/blob/main/PRIVACY.md
 
 - Simge: `icons/icon128.png`
 - Küçük tanıtım görseli (440x280): `store/tanitim-440x280.png`
-- Ekran görüntüleri (1280x800, en az 1): popup açıkken ve sadeleştirilmiş bir paragrafla çekilmiş ekranlar
+- Ekran görüntüleri (1280x800, bu sırayla): `store/ekran-1-okuma-modu.png`, `store/ekran-2-sadelestirme.png`, `store/ekran-3-sag-tik.png`
