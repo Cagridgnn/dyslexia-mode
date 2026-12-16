@@ -63,6 +63,7 @@ Sadeleştirme için yalnızca seçtiğin metin gönderilir ve saklanmaz. Ayrınt
 
 ## Lisans ve teşekkür
 
+- Kod [MIT Lisansı](LICENSE) ile yayınlanmıştır.
 - [OpenDyslexic](https://opendyslexic.org) yazı tipi SIL Open Font License ile dağıtılır.
 - [Lexend](https://www.lexend.com) Google Fonts üzerinden kullanılır.
 

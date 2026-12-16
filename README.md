@@ -67,6 +67,7 @@ Only the text you select for simplification is sent, and it is not stored. See [
 
 ## License and credits
 
+- The code is released under the [MIT License](LICENSE).
 - The [OpenDyslexic](https://opendyslexic.org) typeface is distributed under the SIL Open Font License.
 - [Lexend](https://www.lexend.com) is loaded from Google Fonts.
 
