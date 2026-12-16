@@ -4,6 +4,8 @@
 
 Disleksisi olan okurlar için bir Chrome eklentisi. Web sayfalarını disleksi dostu bir yazı tipi, boyut ve satır aralığıyla gösterir; zor bir paragrafı seçip sağ tıklayınca yapay zekâ ile kısa ve sade cümlelere çevirir.
 
+**[Chrome Web Store'dan kur](https://chromewebstore.google.com/detail/kgclcldfdddekcmcpicpkmjpnjjdfifp)**
+
 ## Özellikler
 
 - **Okuma modu.** Tek anahtarla sayfadaki metinleri OpenDyslexic, Lexend, Verdana ya da Arial'a çevirir; krem zemin, geniş satır ve harf aralığı uygular. Ayar sekmeler arasında hatırlanır.

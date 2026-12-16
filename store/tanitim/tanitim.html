@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "OpenDyslexic"; src: url("../../fonts/OpenDyslexic-Regular.otf"); }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 440px; height: 280px; overflow: hidden; }
+  body {
+    position: relative;
+    background: linear-gradient(135deg, #24477c 0%, #182f55 100%);
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: #fdf6e3;
+  }
+  /* sol: marka + başlık */
+  .sol { position: absolute; left: 24px; top: 24px; width: 190px; }
+  .marka { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; opacity: .9; }
+  .marka img { width: 22px; height: 22px; border-radius: 5px; }
+  h1 { margin-top: 26px; font-size: 33px; line-height: 1.04; font-weight: 800; letter-spacing: -0.8px; color: #fff; }
+  h1 mark { background: none; color: #ffd54a; }
+  .alt { margin-top: 16px; font-size: 12.5px; line-height: 1.35; color: #c9d6ec; }
+
+  /* sağ: sahne */
+  .sayfa {
+    position: absolute; left: 226px; top: 36px; width: 192px; height: 208px;
+    background: #fdf6e3; border-radius: 10px; padding: 12px 14px; color: #1f2a3a;
+    box-shadow: 0 10px 28px rgba(5, 15, 35, .45);
+  }
+  .mod { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; color: #2b4c7e; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid #e8dfc6; }
+  .anahtar { width: 24px; height: 14px; border-radius: 7px; background: #2b4c7e; position: relative; }
+  .anahtar::after { content: ""; position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .metin { font-family: "OpenDyslexic"; font-size: 10.5px; line-height: 1.75; }
+  .metin mark { background: #b7cdf4; color: inherit; }
+  .bar { height: 7px; border-radius: 4px; background: #e3e6ec; margin-bottom: 8px; }
+  .sec { background: #b7cdf4; }
+  .menu {
+    position: absolute; left: 318px; top: 128px; width: 104px;
+    background: #fff; border-radius: 8px; padding: 5px;
+    box-shadow: 0 8px 20px rgba(5, 15, 35, .35);
+    font-size: 11px; color: #5d6675;
+  }
+  .menu div { padding: 5px 8px; border-radius: 5px; }
+  .menu .on { background: #24477c; color: #fff; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .menu svg { width: 11px; height: 11px; }
+</style>
+</head>
+<body>
+  <div class="sol">
+    <div class="marka"><img src="../../icons/icon128.png" alt="">Disleksi Modu</div>
+    <h1>Zor metni<br>sağ tıkla<br><mark>sadeleştir</mark></h1>
+    <p class="alt">Disleksi dostu okuma modu ve yapay zekâ ile sadeleştirme</p>
+  </div>
+
+  <div class="sayfa">
+    <div class="mod">Okuma modu<span class="anahtar"></span></div>
+    <p class="metin">Uzun cümleler ve sık satırlar okumayı yorar. <mark>Harfler yer değiştiriyormuş gibi görünür, aynı satır tekrar tekrar okunur.</mark> Daha sakin bir sayfa işi kolaylaştırır.</p>
+  </div>
+
+  <div class="menu">
+    <div>Kopyala</div>
+    <div class="on"><svg viewBox="0 0 12 12" fill="#ffd54a"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z"/></svg>Sadeleştir</div>
+    <div>Ara</div>
+  </div>
+
+</body>
+</html>

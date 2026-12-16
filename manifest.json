@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Disleksi Modu",
-  "version": "1.6",
-  "description": "Disleksi dostu okuma modu ve yapay zekâ ile metin sadeleştirme.",
+  "name": "Disleksi Modu: Yapay Zekâ ile Metin Sadeleştirme",
+  "version": "1.7",
+  "description": "Zor paragrafı sağ tıkla sadeleştir. Yapay zekâ anlamı, isimleri, tarihleri ve sayıları korur. Disleksi dostu okuma modu da var.",
   "permissions": [
     "contextMenus",
     "storage"

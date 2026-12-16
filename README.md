@@ -4,6 +4,8 @@
 
 A Chrome extension for dyslexic readers. It renders web pages in a dyslexia-friendly typeface, size and line spacing, and rewrites a difficult paragraph into short, plain sentences with AI when you select it and right-click.
 
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/kgclcldfdddekcmcpicpkmjpnjjdfifp)**
+
 The interface is currently in Turkish ("Disleksi Modu") and the simplification targets Turkish text.
 
 ## Features
