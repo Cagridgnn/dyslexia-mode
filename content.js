@@ -90,8 +90,18 @@ if (!document.getElementById("dyslexia-style")) {
       border-radius: 4px !important;
 
       white-space: pre-wrap !important;
+    }
 
+    .dyslexia-replaced-text:not(.dyslexia-font) {
       cursor: pointer !important;
+    }
+
+    /* "Okuma fontuyla göster" menüsü: metin aynı kalır, sadece font değişir. */
+    .dyslexia-replaced-text.dyslexia-font {
+      font-family: var(--d-font, 'OpenDyslexic', Arial) !important;
+      font-size: var(--d-size, 22px) !important;
+      line-height: 2 !important;
+      letter-spacing: 1px !important;
     }
 
     .dyslexia-replaced-text.orijinal {
@@ -284,7 +294,7 @@ document.addEventListener("click", (e) => {
 
 // ================= REPLACE =================
 
-function replaceSelectedText(simplifiedText) {
+function replaceSelectedText(simplifiedText, fontOnly = false) {
   hideToast();
   if (!lastRange) {
     showToast("Metin seçimi bulunamadı. Metni tekrar seç.");
@@ -296,8 +306,12 @@ function replaceSelectedText(simplifiedText) {
     // Font ve boyut satır içi yazılmaz; kökteki --d-font / --d-size değişkenlerinden gelir.
     span.className = "dyslexia-replaced-text";
     span.textContent = simplifiedText;
-    span.dataset.simplified = simplifiedText;
-    span.title = "Orijinal metni görmek için tıkla";
+    if (fontOnly) {
+      span.classList.add("dyslexia-font");
+    } else {
+      span.dataset.simplified = simplifiedText;
+      span.title = "Orijinal metni görmek için tıkla";
+    }
 
     // Safe HTML backup of original selection
     const container = document.createElement("div");
@@ -394,7 +408,8 @@ chrome.runtime.onMessage.addListener(
     ) {
 
       replaceSelectedText(
-        req.simplifiedText
+        req.simplifiedText,
+        req.fontOnly
       );
 
       sendResponse({

@@ -11,7 +11,7 @@ function createMenus() {
     chrome.contextMenus.create({
       id: "selected",
       parentId: "root",
-      title: "Seçili Metni Dönüştür",
+      title: "Seçili Metni Okuma Fontuyla Göster",
       contexts: ["selection"]
     });
 
@@ -104,7 +104,8 @@ chrome.contextMenus.onClicked.addListener(
         {
           action: "replaceSelectedText",
           simplifiedText:
-            info.selectionText
+            info.selectionText,
+          fontOnly: true
         },
         () => chrome.runtime.lastError
       );
