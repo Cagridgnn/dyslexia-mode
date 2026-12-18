@@ -6,6 +6,7 @@ const MAX_CHARS = 3000;
 
 // Ücretsiz katmanı olan hızlı model. Değiştirmek için Vercel'de GEMINI_MODEL tanımla.
 const DEFAULT_MODEL = "gemini-2.5-flash";
+const FALLBACK_MODEL = "gemini-2.5-flash-lite";
 
 const SYSTEM_PROMPT = `Sen disleksi bireyler için Türkçe metin sadeleştiren bir yardımcısın.
 
@@ -72,21 +73,29 @@ export default async function handler(req, res) {
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ role: "user", parts: [{ text: `En fazla ${maxWords(text)} kelime kullan.\n\nMetin:\n${text}` }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
-        })
-      }
-    );
+    const body = JSON.stringify({
+      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: [{ role: "user", parts: [{ text: `En fazla ${maxWords(text)} kelime kullan.\n\nMetin:\n${text}` }] }],
+      generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
+    });
+
+    // Gemini yoğunken 503 dönüyor: önce aynı modeli bir kez daha, sonra hafif modeli dene.
+    let response;
+    for (const m of [model, model, FALLBACK_MODEL]) {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY
+          },
+          body
+        }
+      );
+      if (response.status !== 503) break;
+      console.error("Gemini yoğun:", m);
+    }
 
     const data = await response.json();
 
