@@ -83,20 +83,7 @@ if (!document.getElementById("dyslexia-style")) {
       background-color:
         #fdf6e3 !important;
 
-      font-family:
-        var(
-          --d-font,
-          'OpenDyslexic',
-          Arial
-        ) !important;
-
-      font-size:
-        var(--d-size, 22px)
-        !important;
-
-      line-height: 2 !important;
-
-      letter-spacing: 1px !important;
+      /* Boyut ve font sayfadan gelir; okuma modu açıksa onun kuralları uygulanır. */
 
       padding: 2px 4px !important;
 
