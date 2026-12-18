@@ -114,6 +114,12 @@ chrome.contextMenus.onClicked.addListener(
     // AI
     if (info.menuItemId === "ai") {
 
+      chrome.tabs.sendMessage(
+        tab.id,
+        { action: "showLoading" },
+        () => chrome.runtime.lastError
+      );
+
       try {
 
         const result =

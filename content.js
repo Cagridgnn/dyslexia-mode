@@ -90,6 +90,19 @@ if (!document.getElementById("dyslexia-style")) {
       border-radius: 4px !important;
 
       white-space: pre-wrap !important;
+
+      cursor: pointer !important;
+    }
+
+    .dyslexia-replaced-text.orijinal {
+      background-color: #eef2f8 !important;
+    }
+
+    #dyslexia-toast {
+      position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+      max-width: 320px; padding: 10px 14px; border-radius: 8px;
+      background: #182f55; color: #fff; font: 14px/1.4 system-ui, sans-serif;
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
     }
 
   `;
@@ -230,11 +243,51 @@ document.addEventListener(
 );
 
 
+// ================= BİLDİRİM =================
+
+let toastTimer = null;
+
+// ms = 0 ise bir sonraki bildirime ya da sonuca kadar ekranda kalır.
+function showToast(message, ms = 4000) {
+  let toast = document.getElementById("dyslexia-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "dyslexia-toast";
+    toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  clearTimeout(toastTimer);
+  if (ms) toastTimer = setTimeout(hideToast, ms);
+}
+
+function hideToast() {
+  document.getElementById("dyslexia-toast")?.remove();
+}
+
+
+// ================= ORİJİNALE GEÇİŞ =================
+
+document.addEventListener("click", (e) => {
+  const span = e.target.closest?.(".dyslexia-replaced-text");
+  if (!span || !span.dataset.simplified || e.target.closest("a")) return;
+  const showOriginal = !span.classList.contains("orijinal");
+  if (showOriginal) {
+    span.innerHTML = span.dataset.originalHtml;
+  } else {
+    span.textContent = span.dataset.simplified;
+  }
+  span.classList.toggle("orijinal", showOriginal);
+  span.title = showOriginal ? "Sadeleşmiş metne dönmek için tıkla" : "Orijinal metni görmek için tıkla";
+});
+
+
 // ================= REPLACE =================
 
 function replaceSelectedText(simplifiedText) {
+  hideToast();
   if (!lastRange) {
-    alert("Metin seçimi bulunamadı. Lütfen metni tekrar seç.");
+    showToast("Metin seçimi bulunamadı. Metni tekrar seç.");
     return;
   }
 
@@ -243,6 +296,8 @@ function replaceSelectedText(simplifiedText) {
     // Font ve boyut satır içi yazılmaz; kökteki --d-font / --d-size değişkenlerinden gelir.
     span.className = "dyslexia-replaced-text";
     span.textContent = simplifiedText;
+    span.dataset.simplified = simplifiedText;
+    span.title = "Orijinal metni görmek için tıkla";
 
     // Safe HTML backup of original selection
     const container = document.createElement("div");
@@ -256,7 +311,7 @@ function replaceSelectedText(simplifiedText) {
 
   } catch (error) {
     console.error("Metin değiştirme hatası:", error);
-    alert("Metin dönüştürülürken bir hata oluştu: " + error.message);
+    showToast("Metin dönüştürülemedi: " + error.message);
   } finally {
     const selection = window.getSelection();
     selection.removeAllRanges();
@@ -349,13 +404,20 @@ chrome.runtime.onMessage.addListener(
       return true;
     }
 
+    // YÜKLENİYOR
+    if (req.action === "showLoading") {
+      showToast("Sadeleştiriliyor…", 0);
+      sendResponse({ ok: true });
+      return true;
+    }
+
     // ERROR
     if (
       req.action ===
       "showError"
     ) {
 
-      alert(req.message);
+      showToast(req.message);
 
       sendResponse({
         ok: true
